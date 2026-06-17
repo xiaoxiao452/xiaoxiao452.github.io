@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>xaioaxiao.cyou - AI 工具导航</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:'PingFang SC','Microsoft YaHei','Inter',sans-serif}body{background:#0A0A0F;color:#fff;overflow-x:hidden}
+
+/*粒子背景*/[data-particle]{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 20% 50%,rgba(108,92,231,.12) 0%,transparent 50%),radial-gradient(ellipse at 80% 50%,rgba(0,210,255,.08) 0%,transparent 50%)}[data-particle]::before{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(108,92,231,.15),transparent);top:5%;left:15%;animation:f1 10s ease-in-out infinite}[data-particle]::after{content:'';position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(0,210,255,.12),transparent);bottom:10%;right:10%;animation:f2 12s ease-in-out infinite}@keyframes f1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-40px)}}@keyframes f2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,30px)}}
+
+/*导航*/.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:60px}.nav-l{display:flex;align-items:center;gap:12px}.nav-logo{font-size:20px;font-weight:700;background:linear-gradient(135deg,#6C5CE7,#00D2FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}.nav-links{display:flex;gap:24px}.nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:14px;transition:.3s;padding:4px 0;border-bottom:2px solid transparent}.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:#6C5CE7}.nav-r{display:flex;align-items:center;gap:12px}
+
+/*主容器*/.main{position:relative;z-index:1;padding-top:60px}
+
+/*Hero*/.hero{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 50px}.hero-badge{display:inline-block;padding:5px 14px;background:rgba(108,92,231,.15);border:1px solid rgba(108,92,231,.25);border-radius:20px;font-size:12px;color:#8B7CF7;margin-bottom:20px}.hero h1{font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.15;margin-bottom:14px}.hero h1 em{font-style:normal;background:linear-gradient(135deg,#6C5CE7,#00D2FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero p{font-size:16px;color:rgba(255,255,255,.4);max-width:480px;margin-bottom:32px}.sbox{display:flex;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:3px;width:100%;max-width:520px;transition:.3s}.sbox:focus-within{border-color:#6C5CE7;box-shadow:0 0 40px rgba(108,92,231,.15)}.sbox input{flex:1;background:transparent;border:none;color:#fff;font-size:14px;padding:12px 14px;outline:none}.sbox input::placeholder{color:rgba(255,255,255,.25)}.sbox button{padding:9px 22px;background:linear-gradient(135deg,#6C5CE7,#5A4BD1);border:none;border-radius:7px;color:#fff;font-size:13px;cursor:pointer;transition:.2s}.sbox button:hover{transform:scale(1.04)}.htags{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;justify-content:center;font-size:12px}.htags span{color:rgba(255,255,255,.25)}.htags a{color:rgba(255,255,255,.4);text-decoration:none;padding:3px 10px;background:rgba(255,255,255,.04);border-radius:10px;transition:.3s}.htags a:hover{color:#8B7CF7;background:rgba(108,92,231,.12)}
+
+/*分类*/section.cats{max-width:1200px;margin:0 auto;padding:0 20px}.cat-bar{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none}.cat-bar::-webkit-scrollbar{display:none}.cat{flex-shrink:0;padding:8px 20px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,0);color:rgba(255,255,255,.4);font-size:13px;cursor:pointer;transition:.3s;white-space:nowrap}.cat:hover,.cat.on{background:rgba(108,92,231,.12);border-color:rgba(108,92,231,.2);color:#fff}
+
+/*网格*/.grid{max-width:1200px;margin:30px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.c{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:22px;transition:.4s;cursor:pointer;position:relative;overflow:hidden}.c::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.02),transparent);transition:left .6s}.c:hover::before{left:100%}.c:hover{transform:translateY(-3px);border-color:rgba(108,92,231,.25);box-shadow:0 16px 48px rgba(0,0,0,.3)}.c-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}.c h3{font-size:15px;margin-bottom:6px;color:#fff}.c p{font-size:12px;color:rgba(255,255,255,.35);line-height:1.5;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.c-tags{display:flex;gap:4px;flex-wrap:wrap}.c-tags s{font-style:normal;padding:2px 8px;background:rgba(255,255,255,.03);border-radius:4px;font-size:10px;color:rgba(255,255,255,.3)}.c-f{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.04)}.c-f .star{color:#FFD700;font-size:11px}.c-f .go{color:#6C5CE7;font-size:12px;text-decoration:none}.c-ico.p{background:rgba(108,92,231,.18)}.c-ico.b{background:rgba(0,210,255,.12)}.c-ico.g{background:rgba(0,255,150,.12)}.c-ico.k{background:rgba(255,100,150,.12)}.c-ico.o{background:rgba(255,165,0,.12)}
+
+/*页脚*/.ft{position:relative;z-index:1;text-align:center;padding:36px 20px;border-top:1px solid rgba(255,255,255,.04);margin-top:50px}.ft p{color:rgba(255,255,255,.25);font-size:12px}.ft a{color:rgba(255,255,255,.3);text-decoration:none;transition:.3s}.ft a:hover{color:#6C5CE7}.ft-l{display:flex;justify-content:center;gap:16px;margin-bottom:10px;flex-wrap:wrap}.ft-l a{font-size:12px}
+</style></head><body>
+<div data-particle></div>
+
+<nav class="nav">
+  <div class="nav-l"><span class="nav-logo">✦ xiaoxiao</span></div>
+  <div class="nav-links">
+    <a href="#" class="active">首页</a>
+    <a href="api.html">API</a>
+    <a href="admin.html">管理</a>
+  </div>
+  <div class="nav-r"></div>
+</nav>
+
+<div class="main">
+
+<section class="hero">
+  <div class="hero-badge">✦ AI 工具精选</div>
+  <h1>发现 <em>AI 的力量</em></h1>
+  <p>精选 500+ AI 工具，帮你提升效率，释放创造力</p>
+  <div class="sbox"><input placeholder="搜索 AI 工具..."><button>搜索</button></div>
+  <div class="htags">
+    <span>🔥 热门：</span><a href="#">AI 写作</a><a href="#">AI 绘图</a><a href="#">AI 编程</a><a href="#">AI 视频</a><a href="#">AI 办公</a>
+  </div>
+</section>
+
+<section class="cats">
+  <div class="cat-bar">
+    <span class="cat on">🔥 全部</span><span class="cat">✍️ 写作</span><span class="cat">🎨 设计</span><span class="cat">💻 编程</span><span class="cat">🎬 视频</span><span class="cat">📊 办公</span><span class="cat">🎵 音乐</span><span class="cat">🤖 聊天</span><span class="cat">📸 图片</span>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="c"><div class="c-ico p">✍️</div><h3>DeepSeek 写作</h3><p>智能 AI 写作助手，支持文案、报告、论文</p><div class="c-tags"><s>写作</s><s>AI</s></div><div class="c-f"><span class="star">★★★★★</span><a href="#" class="go">访问 →</a></div></div>
+  <div class="c"><div class="c-ico b">🎨</div><h3>Agnes 绘图</h3><p>AI 图像生成，文生图、图生图，高清画质</p><div class="c-tags"><s>绘图</s><s>AI</s></div><div class="c-f"><span class="star">★★★★★</span><a href="#" class="go">访问 →</a></div></div>
+  <div class="c"><div class="c-ico g">💻</div><h3>Cline 编程</h3><p>AI 编程助手，多语言支持，自动生成与调试</p><div class="c-tags"><s>编程</s><s>开发</s></div><div class="c-f"><span class="star">★★★★☆</span><a href="#" class="go">访问 →</a></div></div>
+  <div class="c"><div class="c-ico k">🎬</div><h3>剪映 AI</h3><p>智能视频剪辑，自动配音字幕特效，一键出片</p><div class="c-tags"><s>视频</s><s>剪辑</s></div><div class="c-f"><span class="star">★★★★★</span><a href="#" class="go">访问 →</a></div></div>
+  <div class="c"><div class="c-ico o">📊</div><h3>Gamma</h3><p>AI PPT 生成，输入主题自动生成演示文稿</p><div class="c-tags"><s>办公</s><s>PPT</s></div><div class="c-f"><span class="star">★★★★☆</span><a href="#" class="go">访问 →</a></div></div>
+  <div class="c"><div class="c-ico p">🤖</div><h3>ChatGPT</h3><p>OpenAI 旗舰模型，全能 AI 助手多模态输入</p><div class="c-tags"><s>聊天</s><s>通用</s></div><div class="c-f"><span class="star">★★★★★</span><a href="#" class="go">访问 →</a></div></div>
+  <div class="c"><div class="c-ico b">🎵</div><h3>Suno AI</h3><p>AI 音乐生成，输入歌词风格自动生成歌曲</p><div class="c-tags"><s>音乐</s><s>创作</s></div><div class="c-f"><span class="star">★★★★★</span><a href="#" class="go">访问 →</a></div></div>
+  <div class="c"><div class="c-ico g">📸</div><h3>Midjourney</h3><p>顶尖 AI 图像生成，艺术风格极其丰富</p><div class="c-tags"><s>图片</s><s>艺术</s></div><div class="c-f"><span class="star">★★★★★</span><a href="#" class="go">访问 →</a></div></div>
+</section>
+
+<footer class="ft">
+  <div class="ft-l"><a href="#">首页</a><a href="api.html">API 文档</a><a href="admin.html">管理</a><a href="#">关于</a></div>
+  <p>© 2026 xiaoxiao.cyou · AI 工具精选导航</p>
+</footer>
+
+</div>
+</body></html>

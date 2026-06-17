@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API · xiaoxiao.cyou</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'PingFang SC','Microsoft YaHei','Inter',sans-serif}body{background:#0A0A0F;color:#fff;overflow-x:hidden}
+[data-particle]{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 20% 50%,rgba(108,92,231,.12) 0%,transparent 50%),radial-gradient(ellipse at 80% 50%,rgba(0,210,255,.08) 0%,transparent 50%)}.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:60px}.nav-logo{font-size:20px;font-weight:700;background:linear-gradient(135deg,#6C5CE7,#00D2FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;text-decoration:none}.nav-links{display:flex;gap:24px}.nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:14px;transition:.3s;padding:4px 0;border-bottom:2px solid transparent}.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:#6C5CE7}.main{position:relative;z-index:1;padding:100px 20px 40px;max-width:960px;margin:0 auto}
+
+h1{font-size:32px;margin-bottom:8px}h1 span{background:linear-gradient(135deg,#6C5CE7,#00D2FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.sub{color:rgba(255,255,255,.4);font-size:14px;margin-bottom:40px}
+
+.card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:28px;margin-bottom:20px}.card h2{font-size:20px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.04)}.card h3{font-size:15px;color:#8B7CF7;margin-bottom:10px;margin-top:24px}.card h3:first-of-type{margin-top:0}
+.method{display:inline-block;padding:2px 10px;border-radius:4px;font-size:11px;font-weight:600;margin-right:8px}.get{background:rgba(0,210,255,.15);color:#00D2FF}.post{background:rgba(108,92,231,.15);color:#8B7CF7}.put{background:rgba(255,165,0,.15);color:#FFA500}.del{background:rgba(255,80,80,.15);color:#FF5050}
+.endpoint{font-family:monospace;font-size:13px;color:rgba(255,255,255,.7);margin-bottom:6px}.desc{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:16px}
+
+pre{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.04);border-radius:8px;padding:16px;font-size:12px;color:rgba(255,255,255,.6);overflow-x:auto;margin-bottom:16px;line-height:1.6}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}th{text-align:left;color:rgba(255,255,255,.5);font-weight:400;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.06)}td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.03);color:rgba(255,255,255,.6)}td:first-child{font-family:monospace;color:#fff}
+
+.auth-box{background:rgba(108,92,231,.08);border:1px solid rgba(108,92,231,.15);border-radius:10px;padding:16px;margin-bottom:24px;display:flex;align-items:center;gap:12px}.auth-box .key-icon{font-size:24px}.auth-box p{font-size:13px;color:rgba(255,255,255,.5)}.auth-box code{background:rgba(0,0,0,.3);padding:4px 8px;border-radius:4px;font-size:12px;color:#8B7CF7}
+
+.token{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.04);border-radius:8px;padding:12px 16px;font-family:monospace;font-size:13px;color:#00D2FF;word-break:break-all;margin:8px 0}
+
+.ft{text-align:center;padding:30px;border-top:1px solid rgba(255,255,255,.04);margin-top:60px}.ft p{color:rgba(255,255,255,.2);font-size:12px}.ft a{color:rgba(255,255,255,.25);text-decoration:none;font-size:12px;margin:0 8px}
+</style></head><body>
+<div data-particle></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">✦ xiaoxiao</a>
+  <div class="nav-links"><a href="index.html">首页</a><a href="#" class="active">API</a><a href="admin.html">管理</a></div>
+</nav>
+
+<div class="main">
+  <h1><span>API</span> 文档</h1>
+  <p class="sub">通过 API 接口程序化获取工具数据</p>
+
+  <div class="auth-box">
+    <span class="key-icon">🔑</span>
+    <div><p>所有请求需要在 Header 中携带 API Token</p><code>Authorization: Bearer xiaoxiao_api_2026</code></div>
+  </div>
+
+  <div class="card">
+    <h2>📦 工具管理</h2>
+
+    <h3><span class="method get">GET</span> 获取工具列表</h3>
+    <div class="endpoint">GET /api/tools</div>
+    <div class="desc">获取所有 AI 工具，支持分页和筛选</div>
+    <pre>// 请求示例
+curl -H "Authorization: Bearer xiaoxiao_api_2026" \
+  https://xiaoxiao.cyou/api/tools?category=写作&page=1
+
+// 返回示例
+{
+  "total": 128,
+  "page": 1,
+  "tools": [
+    {
+      "id": 1,
+      "name": "DeepSeek 写作",
+      "description": "智能 AI 写作助手",
+      "url": "https://chat.deepseek.com",
+      "category": "写作",
+      "tags": ["AI","写作"],
+      "stars": 5,
+      "icon": "✍️"
+    }
+  ]
+}</pre>
+
+    <h3><span class="method post">POST</span> 添加工具</h3>
+    <div class="endpoint">POST /api/tools</div>
+    <div class="desc">添加新的 AI 工具到导航站</div>
+    <pre>// 请求体
+{
+  "name": "工具名称",
+  "description": "工具描述",
+  "url": "https://example.com",
+  "category": "写作|设计|编程|视频|办公|音乐|图片",
+  "tags": ["AI","工具"],
+  "icon": "✍️"
+}</pre>
+
+    <h3><span class="method put">PUT</span> 更新工具</h3>
+    <div class="endpoint">PUT /api/tools/:id</div>
+    <div class="desc">更新指定工具的属性</div>
+
+    <h3><span class="method del">DELETE</span> 删除工具</h3>
+    <div class="endpoint">DELETE /api/tools/:id</div>
+    <div class="desc">删除指定工具</div>
+  </div>
+
+  <div class="card">
+    <h2>📊 统计</h2>
+
+    <h3><span class="method get">GET</span> 获取统计</h3>
+    <div class="endpoint">GET /api/stats</div>
+    <div class="desc">获取网站访问统计和工具分布</div>
+    <pre>// 返回示例
+{
+  "total_tools": 128,
+  "total_views": 15234,
+  "categories": {
+    "写作": 28,
+    "设计": 22,
+    "编程": 35,
+    "视频": 18,
+    "办公": 15,
+    "音乐": 10
+  },
+  "popular": ["DeepSeek", "ChatGPT", "Midjourney"]
+}</pre>
+  </div>
+
+  <div class="card">
+    <h2>🚀 快速开始</h2>
+    <p style="color:rgba(255,255,255,.4);font-size:14px;margin-bottom:16px">Python 调用示例</p>
+    <pre>import requests
+
+API = "https://xiaoxiao.cyou/api"
+HEADERS = {"Authorization": "Bearer xiaoxiao_api_2026"}
+
+# 获取所有工具
+resp = requests.get(f"{API}/tools", headers=HEADERS)
+print(resp.json())
+
+# 添加新工具
+resp = requests.post(f"{API}/tools", headers=HEADERS, json={
+    "name": "Agnes 绘图",
+    "description": "AI 图像生成工具",
+    "url": "https://agnes-ai.com",
+    "category": "设计",
+    "tags": ["AI","绘图"],
+    "icon": "🎨"
+})
+print(resp.json())</pre>
+  </div>
+</div>
+
+<footer class="ft"><p>© 2026 xiaoxiao.cyou · <a href="index.html">首页</a> · <a href="admin.html">管理</a></p></footer>
+</body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>管理 · xiaoxiao.cyou</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'PingFang SC','Microsoft YaHei','Inter',sans-serif}body{background:#0A0A0F;color:#fff}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:60px}
+.nav-logo{font-size:20px;font-weight:700;background:linear-gradient(135deg,#6C5CE7,#00D2FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;text-decoration:none}
+.nav-links{display:flex;gap:24px}
+.nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:14px;transition:.3s;padding:4px 0;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:#6C5CE7}
+.main{position:relative;z-index:1;padding:90px 20px 40px;max-width:1100px;margin:0 auto}
+h1{font-size:28px;margin-bottom:4px}h1 span{background:linear-gradient(135deg,#6C5CE7,#00D2FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:rgba(255,255,255,.35);font-size:13px;margin-bottom:30px}
+
+/*面板*/.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:30px}
+.stat{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:20px}.stat .num{font-size:28px;font-weight:700;color:#fff;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.stat .lbl{font-size:12px;color:rgba(255,255,255,.35)}.stat .num.purple{color:#8B7CF7}.stat .num.blue{color:#00D2FF}.stat .num.green{color:#00FF96}.stat .num.gold{color:#FFD700}
+
+/*工具列表*/.section-title{font-size:16px;margin-bottom:14px;color:rgba(255,255,255,.7);display:flex;justify-content:space-between;align-items:center}
+.btn{padding:6px 16px;background:linear-gradient(135deg,#6C5CE7,#5A4BD1);border:none;border-radius:6px;color:#fff;font-size:12px;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:4px}.btn:hover{transform:scale(1.04)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5)}.btn-sm{padding:4px 10px;font-size:11px}.btn-red{background:rgba(255,80,80,.2);border:1px solid rgba(255,80,80,.3);color:#FF5050}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:12px;overflow:hidden}
+.tbl th{text-align:left;color:rgba(255,255,255,.35);font-weight:400;padding:12px 14px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04);font-size:12px}
+.tbl td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.03);color:rgba(255,255,255,.55);font-size:13px}
+.tbl td:first-child{color:#fff;font-weight:500}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+
+/*表单*/.modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);align-items:center;justify-content:center}.modal.show{display:flex}
+.modal-box{background:#151520;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px;width:100%;max-width:480px;margin:20px}
+.modal-box h2{font-size:18px;margin-bottom:20px}
+.modal-box label{display:block;font-size:12px;color:rgba(255,255,255,.4);margin-bottom:4px;margin-top:14px}
+.modal-box label:first-of-type{margin-top:0}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:#fff;font-size:13px;outline:none;transition:.2s}
+.modal-box input:focus,.modal-box select:focus,.modal-box textarea:focus{border-color:#6C5CE7}
+.modal-box textarea{resize:vertical;min-height:60px}
+.modal-box .row-btn{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+.ft{text-align:center;padding:30px;border-top:1px solid rgba(255,255,255,.04);margin-top:50px}
+.ft p,.ft a{color:rgba(255,255,255,.2);font-size:12px;text-decoration:none}
+</style></head><body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">✦ xiaoxiao</a>
+  <div class="nav-links"><a href="index.html">首页</a><a href="api.html">API</a><a href="#" class="active">管理</a></div>
+</nav>
+
+<div class="main">
+  <h1><span>管理</span> 后台</h1>
+  <p class="sub">AI 工具 · 内容管理面板</p>
+
+  <div class="row">
+    <div class="stat"><div class="num gold">128</div><div class="lbl">📦 工具总数</div></div>
+    <div class="stat"><div class="num blue">15,234</div><div class="lbl">👁️ 本月访问</div></div>
+    <div class="stat"><div class="num green">8</div><div class="lbl">📂 分类数</div></div>
+    <div class="stat"><div class="num purple">99.2%</div><div class="lbl">⚡ 在线率</div></div>
+  </div>
+
+  <div class="section-title">
+    <span>📋 工具列表</span>
+    <button class="btn" onclick="showModal()">＋ 添加工具</button>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>名称</th><th>分类</th><th>评分</th><th>操作</th></tr></thead>
+    <tbody>
+      <tr><td>DeepSeek 写作</td><td>写作</td><td>★★★★★</td><td><button class="btn btn-sm btn-ghost">编辑</button> <button class="btn btn-sm btn-red">删除</button></td></tr>
+      <tr><td>Agnes 绘图</td><td>设计</td><td>★★★★★</td><td><button class="btn btn-sm btn-ghost">编辑</button> <button class="btn btn-sm btn-red">删除</button></td></tr>
+      <tr><td>Cline 编程</td><td>编程</td><td>★★★★☆</td><td><button class="btn btn-sm btn-ghost">编辑</button> <button class="btn btn-sm btn-red">删除</button></td></tr>
+      <tr><td>剪映 AI</td><td>视频</td><td>★★★★★</td><td><button class="btn btn-sm btn-ghost">编辑</button> <button class="btn btn-sm btn-red">删除</button></td></tr>
+      <tr><td>Gamma</td><td>办公</td><td>★★★★☆</td><td><button class="btn btn-sm btn-ghost">编辑</button> <button class="btn btn-sm btn-red">删除</button></td></tr>
+      <tr><td>ChatGPT</td><td>聊天</td><td>★★★★★</td><td><button class="btn btn-sm btn-ghost">编辑</button> <button class="btn btn-sm btn-red">删除</button></td></tr>
+      <tr><td>Suno AI</td><td>音乐</td><td>★★★★★</td><td><button class="btn btn-sm btn-ghost">编辑</button> <button class="btn btn-sm btn-red">删除</button></td></tr>
+      <tr><td>Midjourney</td><td>图片</td><td>★★★★★</td><td><button class="btn btn-sm btn-ghost">编辑</button> <button class="btn btn-sm btn-red">删除</button></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 添加工具弹窗 -->
+<div class="modal" id="addModal">
+  <div class="modal-box">
+    <h2>添加 AI 工具</h2>
+    <label>工具名称</label><input placeholder="e.g. DeepSeek 写作">
+    <label>描述</label><textarea placeholder="工具简介"></textarea>
+    <label>链接</label><input placeholder="https://...">
+    <label>分类</label>
+    <select><option>写作</option><option>设计</option><option>编程</option><option>视频</option><option>办公</option><option>音乐</option><option>图片</option><option>聊天</option></select>
+    <label>标签</label><input placeholder="AI, 写作, 工具">
+    <div class="row-btn"><button class="btn btn-ghost" onclick="hideModal()">取消</button><button class="btn">保存</button></div>
+  </div>
+</div>
+
+<footer class="ft"><p>© 2026 xiaoxiao.cyou · 管理后台</p></footer>
+
+<script>
+function showModal(){document.getElementById('addModal').classList.add('show')}
+function hideModal(){document.getElementById('addModal').classList.remove('show')}
+</script>
+</body></html>
